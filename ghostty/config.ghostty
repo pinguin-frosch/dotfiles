@@ -9,3 +9,6 @@ mouse-hide-while-typing = true
 right-click-action = ignore
 theme = light:catppuccin-light,dark:catppuccin-dark
 window-theme = system
+
+keybind = ctrl+numpad_add=increase_font_size:0.1
+keybind = ctrl+numpad_subtract=decrease_font_size:0.1
