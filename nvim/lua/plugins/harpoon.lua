@@ -23,10 +23,7 @@ return {
             harpoon:list():add()
         end, { desc = "Add File To Harpoon" })
         vim.keymap.set('n', '<leader>hR', function()
-            local list = harpoon:list()
-            for i, _ in ipairs(list.items) do
-                harpoon:list():remove_at(i)
-            end
+            harpoon:list():clear()
         end, { desc = 'Reset Harpoon List' })
 
         -- Add 8 file shortcuts
