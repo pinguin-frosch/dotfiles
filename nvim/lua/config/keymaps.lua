@@ -25,3 +25,9 @@ end, { desc = 'Hide highlight after searching' })
 
 -- Atajos de diagnosticos
 vim.keymap.set('n', '<leader>do', vim.diagnostic.open_float, { desc = 'Open Floating Window' })
+
+-- Toggle tabs
+vim.keymap.set('n', '<leader>tt', function()
+  vim.o.expandtab = not vim.o.expandtab
+  print('Tab Expand ' .. (vim.o.wrap and 'Enabled' or 'Disabled'))
+end)
