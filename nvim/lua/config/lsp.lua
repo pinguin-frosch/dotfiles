@@ -71,6 +71,12 @@ end
 vim.api.nvim_create_autocmd('LspAttach', {
   group = vim.api.nvim_create_augroup('LspKeymaps', { clear = true }),
   callback = function(ev)
+    -- disable semantic tokens for all clients
+    local client = vim.lsp.get_client_by_id(ev.data.client_id)
+    if client then
+      client.server_capabilities.semanticTokensProvider = nil
+    end
+
     local nmap = function(keys, func, desc)
       vim.keymap.set('n', keys, func, { buffer = ev.buf, desc = desc })
     end
