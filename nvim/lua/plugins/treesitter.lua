@@ -1,8 +1,7 @@
 return {
   'nvim-treesitter/nvim-treesitter',
-  version = false,
+  lazy = false,
   build = ':TSUpdate',
-  event = { 'BufRead', 'BufNewFile' },
 
   -- inspirado en la configuracion de kartikvashistha
   -- https://github.com/kartikvashistha/ansible-playbooks/blob/6b3d5df880782ddd40a6349e2113272b67ce8c55/roles/neovim/files/nvim/lua/plugins/editor.lua#L51-L80
