@@ -6,6 +6,8 @@ return {
   -- inspirado en la configuracion de kartikvashistha
   -- https://github.com/kartikvashistha/ansible-playbooks/blob/6b3d5df880782ddd40a6349e2113272b67ce8c55/roles/neovim/files/nvim/lua/plugins/editor.lua#L51-L80
   config = function()
+    local ignore_indent = { c_sharp = true, cs = true }
+
     vim.api.nvim_create_autocmd('FileType', {
       group = vim.api.nvim_create_augroup('treesitter.setup', {}),
       callback = function(args)
@@ -22,7 +24,9 @@ return {
         vim.treesitter.start(buf, language)
 
         -- activar indentado
-        vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        if not ignore_indent[language] and not ignore_indent[filetype] then
+          vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        end
       end
     })
   end,
