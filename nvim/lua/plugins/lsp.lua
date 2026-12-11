@@ -8,10 +8,12 @@ return {
     'mason-org/mason.nvim',
     opts = {}
   },
-  'olexsmir/gopher.nvim',
-  ft = 'go',
-  build = function()
-    vim.cmd.GoInstallDeps()
-  end,
-  opts = {},
+  {
+    'olexsmir/gopher.nvim',
+    ft = 'go',
+    build = function()
+      vim.cmd.GoInstallDeps()
+    end,
+    opts = {},
+  },
 }
