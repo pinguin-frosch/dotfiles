@@ -16,4 +16,13 @@ return {
     end,
     opts = {},
   },
+  {
+    'nvim-svelte/nvim-svelte-check',
+    cmd = 'SvelteCheck',
+    config = function()
+      require('svelte-check').setup({
+        command = "npm run check --",
+      })
+    end
+  }
 }
